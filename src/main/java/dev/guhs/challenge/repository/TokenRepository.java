@@ -8,8 +8,10 @@ import java.util.List;
 import java.util.Optional;
 
 public interface TokenRepository extends JpaRepository<AuthToken, String> {
-    boolean findByToken(AuthToken token);
-    List<AuthToken> user(User user);
+
+    Optional<AuthToken> findByToken(String token);
+
     Optional<AuthToken> findByUser(User user);
+
     void deleteByUser(User user);
 }

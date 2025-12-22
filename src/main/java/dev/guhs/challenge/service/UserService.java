@@ -6,13 +6,16 @@ import dev.guhs.challenge.repository.TokenRepository;
 import dev.guhs.challenge.repository.UserRepository;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
+import org.springframework.security.authentication.UsernamePasswordAuthenticationToken;
+import org.springframework.security.core.Authentication;
+import org.springframework.security.core.context.SecurityContextHolder;
 import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
 import org.springframework.stereotype.Service;
 import org.springframework.web.server.ResponseStatusException;
 
 import java.util.HashMap;
+import java.util.List;
 import java.util.Map;
-import java.util.UUID;
 
 @Service
 public class UserService {
@@ -23,6 +26,10 @@ public class UserService {
     public UserService(UserRepository userRepository, TokenRepository tokenRepository) {
         this.userRepository = userRepository;
         this.tokenRepository = tokenRepository;
+    }
+
+    public String getUserByToken() {
+        return "";
     }
 
     public String login(String email, String password) {
@@ -41,7 +48,6 @@ public class UserService {
         }
 
         tokenRepository.deleteByUser(user);
-
         AuthToken newToken = new AuthToken(user);
         tokenRepository.save(newToken);
 

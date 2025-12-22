@@ -1,9 +1,6 @@
 package dev.guhs.challenge.model;
 
-import jakarta.persistence.Entity;
-import jakarta.persistence.GeneratedValue;
-import jakarta.persistence.GenerationType;
-import jakarta.persistence.Id;
+import jakarta.persistence.*;
 
 @Entity
 public class Machine {
@@ -18,10 +15,13 @@ public class Machine {
     private Long id;
     private String name;
     private EquipmentType type;
+    @ManyToOne
+    private User owner;
 
-    public Machine(String name, EquipmentType type) {
+    public Machine(String name, EquipmentType type, User owner) {
         this.name = name;
         this.type = type;
+        this.owner = owner;
     }
 
     public Machine() {}
@@ -36,6 +36,10 @@ public class Machine {
 
     public EquipmentType getType() {
         return type;
+    }
+
+    public User getOwner() {
+        return owner;
     }
 
     public void setType(EquipmentType type) {
